@@ -1,0 +1,83 @@
+{
+  "ok": true,
+  "name": "openai-hitl-starter-node-persistence",
+  "baseUrl": "http://localhost:8088",
+  "stableConversationId": "openai-hitl-node-persistence-1786435517097-7ced47b7-e4d3-42f7-9eff-760eec26ce21",
+  "isolationConversationId": "openai-hitl-node-persistence-1786435517097-7ced47b7-e4d3-42f7-9eff-760eec26ce21-other",
+  "process_a_pid": 85146,
+  "process_b_pid": 86956,
+  "process_boundary_verified": true,
+  "state_cleanup_verified": true,
+  "conversation_isolation_verified": true,
+  "phases": [
+    {
+      "name": "start-process-a",
+      "ok": true,
+      "startedAt": "2026-08-11T08:05:17.149Z",
+      "completedAt": "2026-08-11T08:05:17.149Z",
+      "pid": 85146,
+      "logs": []
+    },
+    {
+      "name": "seed",
+      "ok": true,
+      "startedAt": "2026-08-11T08:05:17.149Z",
+      "completedAt": "2026-08-11T08:05:22.101Z",
+      "status": 200,
+      "body": {
+        "status": "awaiting_approval",
+        "interruptions": [
+          {
+            "index": 0,
+            "tool": "submit_order",
+            "input": "{\"order\": \"A-100\"}"
+          }
+        ]
+      },
+      "pid": 85146
+    },
+    {
+      "name": "start-process-b",
+      "ok": true,
+      "startedAt": "2026-08-11T08:05:27.108Z",
+      "completedAt": "2026-08-11T08:05:27.108Z",
+      "pid": 86956,
+      "logs": []
+    },
+    {
+      "name": "resume",
+      "ok": true,
+      "startedAt": "2026-08-11T08:05:27.108Z",
+      "completedAt": "2026-08-11T08:05:29.571Z",
+      "status": 200,
+      "body": {
+        "status": "completed",
+        "output": "Order **A-100** has been submitted and is now pending human approval."
+      },
+      "pid": 86956
+    },
+    {
+      "name": "state-cleanup",
+      "ok": true,
+      "startedAt": "2026-08-11T08:05:29.571Z",
+      "completedAt": "2026-08-11T08:05:29.691Z",
+      "status": 409,
+      "body": {
+        "code": "AGENT_STATE_NOT_FOUND",
+        "message": "No pending approval exists for this conversation."
+      }
+    },
+    {
+      "name": "conversation-isolation",
+      "ok": true,
+      "startedAt": "2026-08-11T08:05:29.691Z",
+      "completedAt": "2026-08-11T08:05:29.824Z",
+      "status": 409,
+      "body": {
+        "code": "AGENT_STATE_NOT_FOUND",
+        "message": "No pending approval exists for this conversation."
+      }
+    }
+  ],
+  "generatedAt": "2026-08-11T08:05:29.824Z"
+}
